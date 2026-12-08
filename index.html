@@ -13,7 +13,7 @@
    PICTURE red velvet backdrop with a tree on each side, filling the screen: tall decorated tree, garland lights, window moon, the invitation card on a side table
    COLOUR deep pine ground, berry red, candle gold, cream paper
    TYPE Marcellus display + DM Sans text
-   LAYOUT one screen: title top, backdrop shown whole (wide or tall by screen shape) over a blurred fill, button in its own bar at the foot; details view is one calm column */
+   LAYOUT one screen: title top, white draped room in depth layers: room, flower bowl with the card, butterfly, front vases, button in its own bar at the foot; details view is one calm column */
 :root{color-scheme:dark;--pine:#0e2a1f;--pine2:#163b2c;--berry:#b3122e;--gold:#e2b552;--cream:#fbf4e4;--ink:#1c1a17;--muted:#c9c2ad}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -40,22 +40,25 @@ a{color:var(--gold)}
 .env.open .ribbon,.env.open .hint{opacity:0}
 
 /* scene */
-.stage{position:fixed;inset:0;overflow:hidden;background:var(--pine)}
-.cam{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform;--cx:84%;--cy:62%;--gx:14%;--gy:90%;background:#9e0a18 url(bg-wide-blur.jpg) center/cover}
-@media(max-aspect-ratio:1/1){.cam{background-image:url(bg-tall-blur.jpg)}}
-.orn{position:absolute;left:0;top:0;width:100px;padding:0;border:0;background:none;cursor:pointer;transform-origin:50% 0;animation:swing 3.6s ease-in-out infinite;z-index:2}
+.stage{position:fixed;inset:0;overflow:hidden;background:#f6efe6}
+.layer{position:absolute;inset:0;transform-origin:0 0;will-change:transform;pointer-events:none}
+.room{position:absolute;inset:-12%;width:124%;height:124%;object-fit:cover}
+.tableset{position:absolute;left:0;top:0;width:300px}
+.table{display:block;width:100%;height:auto;position:relative}
+.shade{position:absolute;left:0;top:0;border-radius:50%;background:radial-gradient(closest-side,rgba(90,60,30,.55),rgba(90,60,30,.22) 55%,rgba(90,60,30,0));pointer-events:none}
+.tshade{left:-4%;right:-4%;top:auto;bottom:-7%;height:15%}
+.bowl{position:absolute;left:0;top:0;height:auto;-webkit-mask-image:linear-gradient(#000 82%,rgba(0,0,0,.7) 86.5%,transparent 89%);mask-image:linear-gradient(#000 82%,rgba(0,0,0,.7) 86.5%,transparent 89%)}
+.fur{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(250,244,236,.92),rgba(250,244,236,.6) 50%,rgba(250,244,236,0));filter:blur(3px)}
+.garland{position:absolute;left:0;top:0;height:auto}
+.vase{position:absolute;left:0;top:0;height:auto}
+#fly{position:absolute;left:0;top:0;width:60px;height:auto;will-change:transform}
+.orn{position:absolute;left:73.8%;bottom:56%;width:25%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;transform:translateX(-50%)}
 .orn svg{display:block;width:100%;height:auto;overflow:visible}
 .orn .glow{animation:glow 2.4s ease-in-out infinite}
 .orn:hover .glow,.orn:focus-visible .glow{opacity:1;animation:none}
 .orn.ready .glow{animation-duration:1.4s}
 .orn:focus-visible{outline-offset:6px}
-@keyframes swing{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
-@keyframes glow{50%{opacity:.25}}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-/* camera, like the sample: arrive on the full scene, then slow dolly in to one spot, hold, glide back out; loop */
-.stage.live .cam{animation:arrive 1.8s cubic-bezier(.2,.7,.2,1) both,dolly 26s 3.4s ease-in-out infinite}
-@keyframes arrive{from{transform:scale(1.22)}to{transform:scale(1)}}
-@keyframes dolly{0%,6%{transform-origin:var(--cx) var(--cy);transform:scale(1)}24%,31%{transform-origin:var(--cx) var(--cy);transform:scale(2.15)}49%,50%{transform-origin:var(--cx) var(--cy);transform:scale(1)}50.01%,53%{transform-origin:var(--gx) var(--gy);transform:scale(1)}71%,78%{transform-origin:var(--gx) var(--gy);transform:scale(2.15)}96%,100%{transform-origin:var(--gx) var(--gy);transform:scale(1)}}
+@keyframes glow{50%{opacity:.3}}
 .stage.live .top{animation:fade .8s .7s both}
 .stage.live .top p{animation:reveal .9s .8s cubic-bezier(.2,.7,.2,1) both}
 .stage.live .top h1{animation:reveal 1.1s 1.05s cubic-bezier(.2,.7,.2,1) both}
@@ -70,18 +73,18 @@ a{color:var(--gold)}
 #fx{position:fixed;inset:0;z-index:15;width:100%;height:100%;pointer-events:none}
 .tw{animation:tw 2.4s ease-in-out infinite}
 @keyframes tw{50%{opacity:.35}}
-.top{position:absolute;left:0;right:0;top:44%;transform:translateY(-50%);padding:0 max(16px,22vw);text-align:center}
-.top h1,.top p{text-shadow:0 2px 18px rgba(60,0,8,.65)}
-.top p{margin:0 0 10px;color:#ffe2a0;font-size:17px}
-.top h1{font-size:clamp(40px,7vw,80px)}
-@media(max-aspect-ratio:1/1){.top{top:30%;padding:0 18vw}}
-.foot{position:absolute;left:0;right:0;bottom:0;padding:48px 16px max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(rgba(70,4,12,0),rgba(70,4,12,.55))}
+.top{position:absolute;left:0;right:0;top:36%;transform:translateY(-50%);padding:0 max(16px,18vw);text-align:center}
+.top h1,.top p{text-shadow:0 1px 14px rgba(255,255,255,.95),0 0 2px rgba(255,255,255,.8)}
+.top p{margin:0 0 10px;color:#9a7420;font-size:17px;font-weight:500}
+.top h1{font-size:clamp(40px,5vw,66px);color:#8e1023}
+@media(max-aspect-ratio:1/1){.top{top:35%;padding:0 10vw}}
+.foot{position:absolute;left:0;right:0;bottom:0;padding:48px 16px max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;background:linear-gradient(rgba(255,250,242,0),rgba(255,250,242,.7))}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
 .btn:hover{background:#efc868}
 .btn.ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(251,244,228,.5)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
 .foot{gap:12px;flex-wrap:wrap}
-.btn.cream{background:var(--cream);color:var(--berry)}
+.btn.cream{background:var(--cream);color:var(--berry);border:1.5px solid rgba(142,16,35,.35)}
 .btn.cream:hover{background:#fff}
 .btn svg{width:18px;height:18px;flex:none}
 #galBtn{display:none}
@@ -181,27 +184,40 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
 <body>
 
 <div class="stage" id="stage" aria-hidden="false">
-  <div class="cam" id="cam">
-    <picture><source media="(max-aspect-ratio: 1/1)" srcset="bg-tall.jpg"><img id="scene" src="bg-wide.jpg" alt="Red velvet backdrop framed by two decorated Christmas trees with gold stars and wrapped presents" fetchpriority="high"></picture>
+  <!-- four depth layers; the camera moves each by its distance, so nearer things slide and grow faster -->
+  <div class="layer" id="Lbg">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="room-tall.jpg"><img id="scene" class="room" src="room-wide.jpg" alt="A bright white room with draped chiffon curtains, glowing light and a soft fur floor" fetchpriority="high"></picture>
+    <img class="garland" id="garland" src="garland.webp" alt="">
     <div class="top"><p id="greet">You're invited</p><h1 id="title">Christmas at the Orodes</h1></div>
-    <button class="orn" id="orn" aria-label="Open your invitation card">
-      <svg viewBox="0 0 100 196" aria-hidden="true">
-        <defs><radialGradient id="og"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
-        <linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#a77d27"/><stop offset=".5" stop-color="#f3d27a"/><stop offset="1" stop-color="#b8902f"/></linearGradient></defs>
-        <circle class="glow" cx="50" cy="118" r="64" fill="url(#og)"/>
-        <rect x="48.5" y="0" width="3" height="52" fill="url(#rib)"/>
-        <path d="M50 50c-9-10-22-8-20-1s14 6 20 1c6 5 18 6 20-1s-11-9-20 1z" fill="url(#rib)" stroke="#8a6418" stroke-width=".8"/><path d="M47 52l-6 14 6-3 3 5 0-16zM53 52l6 14-6-3-3 5 0-16z" fill="#c9a043" stroke="#8a6418" stroke-width=".6"/><circle cx="50" cy="51" r="4" fill="#fff1c2"/>
-        <rect x="14" y="66" width="76" height="122" rx="4" fill="#3a0a10" opacity=".35"/>
-        <rect x="10" y="62" width="80" height="122" rx="4" fill="#fbf4e4" stroke="#d9ad4d" stroke-width="2.5"/>
-        <rect x="16" y="68" width="68" height="110" rx="2" fill="none" stroke="#b3122e" stroke-opacity=".55"/>
-        <text x="50" y="96" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="13" fill="#b3122e">You're</text>
-        <text x="50" y="113" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="13" fill="#b3122e">invited</text>
-        <path d="M32 122h36" stroke="#d9ad4d" stroke-width="1.2"/>
-        <circle cx="50" cy="143" r="11" fill="#c8202f"/><circle cx="50" cy="143" r="8" fill="none" stroke="#f3c46a" stroke-width="1"/><text id="ornMono" x="50" y="147.5" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="12" fill="#ffe3a0">O</text>
-        <text x="50" y="170" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#6b5f4b">Tap to open</text>
-      </svg>
-    </button>
   </div>
+  <div class="layer" id="Lmid">
+    <div class="shade" id="bowlShade"></div>
+    <img class="bowl" id="bowl" src="bowl.webp" alt="Christmas roses, pine and berries in a gold bowl">
+    <div class="fur" id="bowlFur"></div>
+    <div class="tableset" id="tableset">
+      <div class="shade tshade"></div>
+      <img class="table" src="table.webp" alt="An ivory side table with gold legs and a vase of gold branches and red berries">
+      <button class="orn" id="orn" aria-label="Open your invitation card">
+      <svg viewBox="0 0 100 128" aria-hidden="true">
+        <defs><radialGradient id="og"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#a77d27"/><stop offset=".5" stop-color="#f3d27a"/><stop offset="1" stop-color="#b8902f"/></linearGradient></defs>
+        <circle class="glow" cx="50" cy="62" r="66" fill="url(#og)"/>
+        <path d="M50 40L66 127" stroke="#a77d27" stroke-width="3" stroke-linecap="round"/>
+        <rect x="24" y="118" width="52" height="6" rx="2" fill="url(#rib)" stroke="#8a6418" stroke-width=".6"/>
+        <rect x="14" y="5" width="76" height="118" rx="4" fill="#5a3a10" opacity=".18"/>
+        <rect x="10" y="2" width="80" height="118" rx="4" fill="#fbf4e4" stroke="#d9ad4d" stroke-width="2.5"/>
+        <rect x="16" y="8" width="68" height="106" rx="2" fill="none" stroke="#b3122e" stroke-opacity=".55"/>
+        <text x="50" y="35" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="13" fill="#b3122e">You're</text>
+        <text x="50" y="52" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="13" fill="#b3122e">invited</text>
+        <path d="M32 61h36" stroke="#d9ad4d" stroke-width="1.2"/>
+        <circle cx="50" cy="81" r="11" fill="#c8202f"/><circle cx="50" cy="81" r="8" fill="none" stroke="#f3c46a" stroke-width="1"/><text id="ornMono" x="50" y="85.5" text-anchor="middle" font-family="Marcellus,Georgia,serif" font-size="12" fill="#ffe3a0">O</text>
+        <text x="50" y="106" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="8" fill="#6b5f4b">Tap to open</text>
+      </svg>
+      </button>
+    </div>
+  </div>
+  <div class="layer" id="Lfly"><img id="fly" src="butterfly.webp" alt=""></div>
+  <div class="layer" id="Lfg"><div class="shade" id="vlShade"></div><div class="shade" id="vrShade"></div><img class="vase" id="vaseL" src="vase-left.webp" alt=""><img class="vase" id="vaseR" src="vase-right.webp" alt=""></div>
   <div class="foot" id="foot"><button class="btn" id="openCard">View invitation</button><button class="btn cream" id="galBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Gallery</button></div>
 </div>
 
@@ -289,7 +305,7 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
     <div style="display:flex;justify-content:center"><button class="btn ghost" id="back">Back to the invitation</button></div>
     <p class="note">Names, date, venue and phone numbers are sample details.</p>
   </div></div>
-  <footer>Made with love for a merry Christmas<br>Music: “Jingle Bells” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+  <footer>Made with love for a merry Christmas</footer>
 </main>
 
 <script>
@@ -457,6 +473,7 @@ const startFx = () => { if (calm || !cx2) return; sizeFx(); addEventListener("re
 $("seal").addEventListener("click", () => {
   startMusic();
   startFx();
+  startCamera();
   env.classList.add("open");
   stage.classList.add("live");
   setTimeout(() => { env.remove(); $("openCard").focus(); }, 1200);
@@ -501,53 +518,105 @@ document.addEventListener("keydown", e => {
   else if (!gal.hidden && e.key === "Escape") closeGal();
 });
 $("stage").addEventListener("click", e => { if (focused && !busy && !e.target.closest("#orn, .foot")) zoomOut(); });
-// Branch tip where the card hangs, in each photo's own pixels, and the card width there
-const HANG = { wide: { w: 1672, h: 941, x: 1426, y: 444, ax: 1364, ay: 588, size: 112, gx: 150, gy: 830 }, tall: { w: 941, h: 1672, x: 748, y: 1000, ax: 714, ay: 1168, size: 150, gx: 140, gy: 1500 } };   // ax/ay: a branch further in, used when the first is off screen
-const orn = $("orn"), cam = $("cam"), scene = $("scene");
-const placeOrn = () => {
-  const k = /bg-tall/.test(scene.currentSrc) ? HANG.tall : HANG.wide;
-  const W = cam.clientWidth, H = cam.clientHeight, s = Math.max(W / k.w, H / k.h);   // picture fills the screen
-  const ox = (W - k.w * s) / 2, oy = (H - k.h * s) / 2;
-  const cw = Math.max(56, k.size * s);
-  let x = ox + k.x * s, y = oy + k.y * s;
-  if (x + cw / 2 > W - 8) { x = ox + k.ax * s; y = oy + k.ay * s; }
-  orn.style.width = cw + "px"; orn.style.left = Math.min(W - cw - 8, Math.max(8, x - cw / 2)) + "px"; orn.style.top = y + "px";   // keep the card on screen
-  const pc = v => (v * 100).toFixed(2) + "%";
-  cam.style.setProperty("--cx", pc(x / W)); cam.style.setProperty("--cy", pc((y + cw * 1.15) / H));
-  cam.style.setProperty("--gx", pc((ox + k.gx * s) / W)); cam.style.setProperty("--gy", pc((oy + k.gy * s) / H));
+// ===== layered scene and camera =====
+// Each layer sits at a distance z (room = 1, nearer < 1). The camera moves in depth (cz) and sideways (px, py);
+// a layer's scale is z / (z - cz), and nearer layers slide further, which gives the parallax depth of the sample.
+const orn = $("orn"), scene = $("scene"), fly = $("fly");
+const L = { bg: [$("Lbg"), 1], mid: [$("Lmid"), .86], fly: [$("Lfly"), .74], fg: [$("Lfg"), .6] };
+let W = innerWidth, H = innerHeight, tall = false;
+const layout = () => {
+  W = innerWidth; H = innerHeight; tall = W / H <= 1;
+  const ts = $("tableset"), bowl = $("bowl"), gl = $("garland"), vl = $("vaseL"), vr = $("vaseR");
+  // where the floor starts on screen (room is drawn 124% size, centred, cropped to cover)
+  const iw = tall ? 941 : 1672, ih = tall ? 1672 : 941, rs = Math.max(W * 1.24 / iw, H * 1.24 / ih);
+  const floorY = -H * .12 + (H * 1.24 - ih * rs) / 2 + (tall ? .77 : .81) * ih * rs;
+  // side table with the card stands on the fur, beside the right vase; the centre stays clear for the photo
+  const tw = tall ? Math.min(W * .36, H * .17) : H * .3, th = tw / .807, tb = floorY + H * (tall ? .05 : .07);
+  ts.style.width = tw + "px"; ts.style.left = (W * (tall ? .2 : .27) - tw / 2) + "px"; ts.style.top = (tb - th) + "px";
+  // the bowl sits back near the curtains on the right, its base sinking softly into the fur (wide screens only)
+  const bw = H * .17, bx = W * .73, bb = floorY + H * .035, bsh = $("bowlShade"), bf = $("bowlFur");
+  bowl.style.display = bsh.style.display = bf.style.display = tall ? "none" : "";
+  bowl.style.width = bw + "px"; bowl.style.left = (bx - bw / 2) + "px"; bowl.style.top = (bb - bw * .885) + "px";   // the bowl's foot is 88.5% down its image
+  Object.assign(bsh.style, { width: bw * .85 + "px", height: bw * .13 + "px", left: (bx - bw * .425) + "px", top: (bb - bw * .085) + "px" });
+  Object.assign(bf.style, { width: bw * .72 + "px", height: bw * .08 + "px", left: (bx - bw * .36) + "px", top: (bb - bw * .085) + "px" });
+  // garland swags across the top of the drapes, above the names
+  const gw = tall ? W * 1.04 : Math.min(W * .46, H * .95); gl.style.width = gw + "px"; gl.style.left = (W - gw) / 2 + "px"; gl.style.top = (tall ? H * .07 : -H * .01) + "px";
+  const vh = tall ? H * .32 : H * .88, vw = vh * .667;
+  for (const [el, sh, side] of [[vl, $("vlShade"), -1], [vr, $("vrShade"), 1]]) {
+    const x = side < 0 ? -vw * (tall ? .55 : .4) : W - vw * (tall ? .45 : .6), y = H - vh * .8;
+    el.style.height = vh + "px"; el.style.left = x + "px"; el.style.top = y + "px";
+    // the gold base sits at the middle of each vase image
+    Object.assign(sh.style, { width: vw * .5 + "px", height: vw * .08 + "px", left: (x + vw * .25) + "px", top: (y + vh * .975) + "px" });
+  }
+  fly.style.width = (tall ? 44 : 64) + "px";
 };
-scene.addEventListener("load", placeOrn); addEventListener("resize", placeOrn);
-if (scene.complete) placeOrn();
+layout(); addEventListener("resize", layout);
 
-// ---- tapping the hanging card: camera glides in until the card fills the view, then the invitation opens ----
+// The camera path: wide, pull back (vases come into view), push in toward the card, drift, pull back, rise to the light; loops forever.
+// Each point is [depth, sideways as a share of width, up/down as a share of height].
+const PATH = [[0, 0, 0], [-.16, -.01, .03], [.26, -.06, .1], [.12, .05, .04], [-.14, .02, 0], [.16, -.03, -.06]];
+const SEG = 4.8;   // seconds between points
+const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
+const pathAt = T => {
+  const n = PATH.length, u = ((T / SEG) % n + n) % n, i = Math.floor(u), f = u - i, P = k => PATH[(i + k + n) % n];
+  return [0, 1, 2].map(j => cr(P(-1)[j], P(0)[j], P(1)[j], P(2)[j], f));
+};
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let cam = [.3, 0, 0], pathT = 0, mode = "rest", tw = null, last = 0, flyT = 0;
 let focused = false, busy = false;
-const freezeCam = () => {
-  // turn the running loop into a plain translate + scale so the move starts exactly where the camera is
-  const cs = getComputedStyle(cam), m = new DOMMatrix(cs.transform === "none" ? undefined : cs.transform);
-  const [ox, oy] = cs.transformOrigin.split(" ").map(parseFloat), s = m.a;
-  cam.style.animation = "none"; cam.style.transition = "none"; cam.style.transformOrigin = "0 0";
-  cam.style.transform = `translate(${ox * (1 - s) + m.e}px, ${oy * (1 - s) + m.f}px) scale(${s})`;
-  void cam.offsetWidth;
+const setLayer = ([el, z], cz, px, py, extra) => {
+  const s = z / (z - cz), cx = px * W / z, cy = py * H / z;
+  el.style.transform = `translate(${W / 2 + s * (-W / 2 - cx)}px, ${H / 2 + s * (-H / 2 - cy)}px) scale(${s})`;
+  if (extra !== undefined) el.style.opacity = extra;
+};
+const render = () => {
+  let [cz, px, py] = cam;
+  // keep the room covering the screen: it has 12% spare on each side
+  const sb = 1 / (1 - cz), mx = Math.max(0, .62 - .5 / sb), my = mx;
+  px = Math.max(-mx, Math.min(mx, px)); py = Math.max(-my, Math.min(my, py));
+  setLayer(L.bg, cz, px, py);
+  setLayer(L.mid, cz, px, py);
+  setLayer(L.fly, cz, px, py, Math.max(0, Math.min(1, (.6 - cz) / .12)));
+  setLayer(L.fg, cz, px, py, Math.max(0, Math.min(1, (.5 - cz) / .14)));   // vases fly past the camera on deep push-ins
+};
+const flutter = dt => {
+  flyT += dt;
+  const t = flyT, x = W * (.5 + .36 * Math.sin(t * .17) + .06 * Math.sin(t * .61)), y = H * ((tall ? .42 : .36) + .14 * Math.sin(t * .29 + 1.3) + .04 * Math.sin(t * .9));
+  const dx = .36 * .17 * Math.cos(t * .17) + .06 * .61 * Math.cos(t * .61), flap = .35 + .65 * Math.abs(Math.sin(t * 11));
+  fly.style.transform = `translate(${x}px, ${y}px) rotate(${dx > 0 ? 18 : -18}deg) scale(${flap}, 1)`;
+};
+const frame = now => {
+  const dt = Math.min(.05, (now - (last || now)) / 1000); last = now;
+  if (mode === "path") { pathT += dt; cam = pathAt(pathT); }
+  else if (mode === "tween") { tw.t += dt; const k = ease(Math.min(1, tw.t / tw.d)); cam = tw.a.map((v, j) => v + (tw.b[j] - v) * k); if (tw.t >= tw.d) { mode = tw.then; tw.done && tw.done(); } }
+  render(); if (!calm) flutter(dt);
+  requestAnimationFrame(frame);
+};
+const tweenTo = (b, d, then, done) => { tw = { a: cam.slice(), b, d, t: 0, then, done }; mode = "tween"; };
+// start: the camera arrives on the room after the seal breaks, then begins its path
+const startCamera = () => { if (calm) { cam = [0, 0, 0]; render(); return; } tweenTo(pathAt(0), 2.4, "path"); };
+render(); requestAnimationFrame(frame);
+
+// card pose: centre the card and make it fill about 60% of the screen height
+const cardPose = () => {
+  const r = orn.getBoundingClientRect(), [cz0, px0, py0] = cam, zm = L.mid[1];
+  const s0 = zm / (zm - cz0), cxS = r.left + r.width / 2, cyS = r.top + r.height * .45;
+  // undo the current camera to get the card's resting position
+  const rx = (cxS - W / 2) / s0 + W / 2 + px0 * W / zm, ry = (cyS - H / 2) / s0 + H / 2 + py0 * H / zm;
+  const S = Math.min(4.2, (H * .6) / (r.height / s0)), cz = zm * (1 - 1 / S);
+  return [cz, (rx - W / 2) * zm / W, (ry - H / 2) * zm / H];
 };
 const zoomToCard = () => {
   if (busy || modal.classList.contains("on")) return;
   if (calm) { openCard(); return; }
-  busy = true; freezeCam();
-  const W = cam.clientWidth, H = cam.clientHeight;
-  const cx = orn.offsetLeft + orn.offsetWidth / 2, cy = orn.offsetTop + orn.offsetHeight * .62;
-  const S = Math.min(4.2, (H * .62) / orn.offsetHeight, (W * .7) / orn.offsetWidth);
-  cam.style.transition = "transform 1.35s cubic-bezier(.6,0,.2,1)";
-  const clamp = (v, lo) => Math.min(0, Math.max(lo, v));   // never pull past the picture's edges
-  cam.style.transform = `translate(${clamp(W / 2 - S * cx, W - S * W)}px, ${clamp(H / 2 - S * cy, H - S * H)}px) scale(${S})`;
-  setTimeout(() => { focused = true; busy = false; orn.classList.add("ready"); setViewBtn(); }, 1450);
+  busy = true;
+  tweenTo(cardPose(), 1.4, "hold", () => { focused = true; busy = false; orn.classList.add("ready"); setViewBtn(); });
 };
-const resumeLoop = () => { cam.style.transition = ""; cam.style.transform = ""; cam.style.transformOrigin = ""; cam.style.animation = "dolly 26s 1.5s ease-in-out infinite"; };
+const resumeLoop = () => { focused = false; busy = false; orn.classList.remove("ready"); mode = "path"; cam = pathAt(pathT); };
 const zoomOut = () => {
   if (!focused) return;
   focused = false; busy = true; orn.classList.remove("ready"); setViewBtn();
-  cam.style.transition = "transform 1.2s cubic-bezier(.5,0,.2,1)";
-  cam.style.transform = "translate(0px, 0px) scale(1)";
-  setTimeout(() => { resumeLoop(); busy = false; }, 1250);
+  tweenTo(pathAt(pathT), 1.3, "path", () => { busy = false; });
 };
 $("closeCard").addEventListener("click", closeCard);
 modal.addEventListener("click", e => { if (e.target === modal) closeCard(); });

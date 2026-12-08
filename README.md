@@ -1,6 +1,6 @@
 # Christmas Party Invitation
 
-An animated digital invitation: tap the gold wax seal, the envelope opens to a red velvet scene with carols playing, and the invitation card hangs as an ornament on the tree. Guests can view the invitation, see party details, RSVP on WhatsApp and browse a photo gallery.
+An animated digital invitation: tap the gold wax seal, the envelope opens to a white draped room with carols playing. The scene is built in depth layers (room and garland, side table with the invitation card and a flower bowl, butterfly, front vases) that a slowly moving camera glides through. Guests can view the invitation, see party details, RSVP on WhatsApp and browse a photo gallery.
 
 It's a plain static site (no build step), so it runs on Vercel, Netlify or GitHub Pages as is.
 
@@ -9,8 +9,12 @@ It's a plain static site (no build step), so it runs on Vercel, Netlify or GitHu
 | File | What it is |
 |---|---|
 | `index.html` | The whole page: layout, styles and script |
-| `bg-wide.jpg`, `bg-tall.jpg` | Backgrounds for wide screens (computers) and tall screens (phones) |
-| `bg-wide-blur.jpg`, `bg-tall-blur.jpg` | Soft fills behind the backgrounds |
+| `room-wide.jpg`, `room-tall.jpg` | The white draped room, for wide screens (computers) and tall screens (phones) |
+| `table.webp` | Side table the invitation card stands on |
+| `garland.webp` | Pine and rose garland across the top of the drapes |
+| `bowl.webp` | Flower bowl on the floor beside the table |
+| `vase-left.webp`, `vase-right.webp` | Tall front vases that frame the scene |
+| `butterfly.webp` | The gold butterfly that flutters around the room |
 | `seal.png` | The gold laurel wax seal |
 | `carols.mp3` | Music that starts when the seal is tapped |
 | `gallery/` | Gallery photos (`g1.jpg`) and their small previews (`g1-t.jpg`) |
@@ -35,9 +39,9 @@ https://your-site.vercel.app/#ada-obi
 
 The page then greets them as "Dear Ada Obi" and fills their name into the RSVP form.
 
-## Music credit
+## Music
 
-"Jingle Bells" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0. Keep the credit line in the page footer if you use this track.
+`carols.mp3` loops while the invitation is open. To change it, replace the file with another MP3 of the same name, using music you have the right to play on a website.
 
 ## Deploying on Vercel
 
