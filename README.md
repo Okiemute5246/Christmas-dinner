@@ -19,11 +19,12 @@ It's a plain static site (no build step), so it runs on Vercel, Netlify or GitHu
 | `seal.png` | The gold laurel wax seal |
 | `velvet.jpg` | Wine velvet texture on the envelope doors |
 | `carols.mp3` | Music that starts when the seal is tapped |
+| `trio.webp` | Group photo above the RSVP form |
 | `gallery/` | Gallery photos (`g1.jpg`) and their small previews (`g1-t.jpg`) |
 
 ## Changing the party details
 
-Open `index.html` and find the block that starts with `/* ===== Edit everything about the party here ===== */`. Everything guests read is set there: title, host, date, time, venue, dress code, schedule, gift exchange, RSVP WhatsApp number, contacts and gallery photos.
+Open `index.html` and find the block that starts with `/* ===== Edit everything about the party here ===== */`. Everything guests read is set there: title, host, date, time, venue, dress code, schedule, RSVP WhatsApp number, contacts and gallery photos.
 
 To add gallery photos, put the files in `gallery/` and add a line to `gallery: [...]` in that block:
 
