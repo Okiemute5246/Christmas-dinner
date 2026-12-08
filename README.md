@@ -16,6 +16,7 @@ It's a plain static site (no build step), so it runs on Vercel, Netlify or GitHu
 | `vase-left.webp`, `vase-right.webp` | Tall front vases that frame the scene |
 | `butterfly.webp` | The gold butterfly that flutters around the room |
 | `seal.png` | The gold laurel wax seal |
+| `velvet.jpg` | Wine velvet texture on the envelope doors |
 | `carols.mp3` | Music that starts when the seal is tapped |
 | `gallery/` | Gallery photos (`g1.jpg`) and their small previews (`g1-t.jpg`) |
 
