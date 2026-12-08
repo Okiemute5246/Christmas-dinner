@@ -114,7 +114,7 @@ a{color:var(--gold)}
 @media(max-width:600px){.lb{grid-template-columns:minmax(0,1fr);padding:56px 8px 84px}.lb .nav{position:absolute;bottom:20px}.lb .prev{left:calc(50% - 60px)}.lb .next{right:calc(50% - 60px)}}
 .cardhit{cursor:pointer}
 .music{position:fixed;top:12px;right:12px;z-index:25;display:none;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(226,181,82,.7);background:rgba(9,24,17,.75);color:var(--cream);cursor:pointer;font-size:15px}
-.music.on{display:inline-flex}
+.music.on{display:none}   /* music toggle removed: the track always plays */
 .music svg{width:20px;height:20px}
 .music .off{display:none}
 .music[aria-pressed=false] .on1{display:none}
@@ -223,7 +223,7 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
 </div>
 
 <audio id="carol" src="carols.mp3" loop preload="auto"></audio>
-<button class="music" id="music" aria-pressed="true" aria-label="Turn carols off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on1" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="musicLbl">Carols on</span></button>
+<button class="music" id="music" hidden aria-pressed="true" aria-label="Turn carols off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="on1" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="musicLbl">Carols on</span></button>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="env" id="env">
   <div class="door l"></div><div class="door r"></div><div class="ribbon"></div>
@@ -427,7 +427,6 @@ const env = $("env"), stage = $("stage"), modal = $("modal"), info = $("info");
 // ---- carols: vocal MP3 first, built-in melodies if it is missing ----
 const au = $("carol"), mb = $("music");
 let musicOn = true, useMp3 = true, playing = false, fadeT = 0;
-try { musicOn = localStorage.getItem("carols") !== "off"; } catch (_) {}
 const fadeTo = (target, done) => { clearInterval(fadeT); fadeT = setInterval(() => { const d = target - au.volume; if (Math.abs(d) <= .05) { au.volume = target; clearInterval(fadeT); done && done(); } else au.volume = Math.min(1, Math.max(0, au.volume + Math.sign(d) * .05)); }, 60); };
 const setBtn = () => { mb.setAttribute("aria-pressed", musicOn); mb.setAttribute("aria-label", musicOn ? "Turn carols off" : "Turn carols on"); $("musicLbl").textContent = musicOn ? "Carols on" : "Carols off"; };
 const startMusic = () => {
@@ -484,7 +483,7 @@ const closeCard = () => { modal.classList.remove("on"); (focused ? $("orn") : $(
 $("openCard").addEventListener("click", () => focused ? zoomOut() : zoomToCard());
 $("orn").addEventListener("click", e => { e.stopPropagation(); focused || calm ? openCard() : zoomToCard(); });
 // the camera only frames the card; opening it is the guest's own tap
-const setViewBtn = () => { $("openCard").textContent = focused ? "Back to the party" : "View invitation"; $("foot").classList.toggle("zoomed", focused); };
+const setViewBtn = () => { $("openCard").textContent = focused ? "Back to home" : "View invitation"; $("foot").classList.toggle("zoomed", focused); };
 
 // ---- gallery screen and photo viewer ----
 const gal = $("gal"), lb = $("lb"); let gi = 0, built = false;
