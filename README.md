@@ -10,6 +10,7 @@ It's a plain static site (no build step), so it runs on Vercel, Netlify or GitHu
 |---|---|
 | `index.html` | The whole page: layout, styles and script |
 | `room-wide.jpg`, `room-tall.jpg` | The white draped room, for wide screens (computers) and tall screens (phones) |
+| `lady.webp` | The lady in the wine gown at the centre of the room |
 | `table.webp` | Side table the invitation card stands on |
 | `garland.webp` | Pine and rose garland across the top of the drapes |
 | `bowl.webp` | Flower bowl on the floor beside the table |
