@@ -57,8 +57,8 @@ a{color:var(--gold)}
 .fur{position:absolute;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(250,244,236,.92),rgba(250,244,236,.6) 50%,rgba(250,244,236,0));filter:blur(3px)}
 .garland{position:absolute;left:0;top:0;height:auto}
 .vase{position:absolute;left:0;top:0;height:auto}
-#lady{position:absolute;left:0;top:0;height:auto;-webkit-mask-image:linear-gradient(#000 96.5%,rgba(0,0,0,.55) 98.5%,transparent);mask-image:linear-gradient(#000 96.5%,rgba(0,0,0,.55) 98.5%,transparent)}
-#ladyCore{background:radial-gradient(closest-side,rgba(60,20,20,.55),rgba(60,20,20,.2) 60%,rgba(60,20,20,0))}
+#lady{position:absolute;left:0;top:0;height:auto;-webkit-mask-image:linear-gradient(#000 93.5%,rgba(0,0,0,.5) 97.5%,transparent);mask-image:linear-gradient(#000 93.5%,rgba(0,0,0,.5) 97.5%,transparent)}
+#ladyCore{background:radial-gradient(closest-side,rgba(70,45,25,.72),rgba(70,45,25,.3) 55%,rgba(70,45,25,0))}
 #fly{position:absolute;left:0;top:0;width:60px;height:auto;will-change:transform}
 .orn{position:absolute;left:73.8%;bottom:56%;width:25%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;transform:translateX(-50%)}
 .orn svg{display:block;width:100%;height:auto;overflow:visible}
@@ -553,12 +553,12 @@ const layout = () => {
   Object.assign(bsh.style, { width: bw * .85 + "px", height: bw * .13 + "px", left: (bx - bw * .425) + "px", top: (bb - bw * .085) + "px" });
   Object.assign(bf.style, { width: bw * .72 + "px", height: bw * .08 + "px", left: (bx - bw * .36) + "px", top: (bb - bw * .085) + "px" });
   // the lady stands in the centre, forward on the fur between the table and the front vases, below the names
-  const lb = Math.min(H * (tall ? .895 : .985), floorY + H * (tall ? .065 : .1)), lh = lb - H * (tall ? .43 : .44), lw = lh * .556, lx = W * (tall ? .6 : .5), ld = $("lady"), lsh = $("ladyShade");
+  const lb = Math.min(H * (tall ? .93 : 1.0), floorY + H * (tall ? .085 : .14)), lh = lb - H * (tall ? .43 : .44), lw = lh * .556, lx = W * (tall ? .6 : .5), ld = $("lady"), lsh = $("ladyShade");
   Object.assign(ld.style, { height: lh + "px", left: (lx - lw / 2) + "px", top: (lb - lh) + "px" });
   // a wide soft shadow where the gown spreads on the rug, a darker core under the hem, and fur fibres over its edge
-  Object.assign(lsh.style, { width: lw * 1.22 + "px", height: lw * .26 + "px", left: (lx - lw * .61) + "px", top: (lb - lw * .14) + "px" });
-  Object.assign($("ladyCore").style, { width: lw * .98 + "px", height: lw * .1 + "px", left: (lx - lw * .49) + "px", top: (lb - lw * .06) + "px" });
-  Object.assign($("ladyFur").style, { width: lw * .96 + "px", height: lw * .05 + "px", left: (lx - lw * .48) + "px", top: (lb - lw * .03) + "px" });
+  Object.assign(lsh.style, { width: lw * 1.3 + "px", height: lw * .28 + "px", left: (lx - lw * .65) + "px", top: (lb - lw * .2) + "px" });
+  Object.assign($("ladyCore").style, { width: lw * .92 + "px", height: lw * .13 + "px", left: (lx - lw * .46) + "px", top: (lb - lw * .11) + "px" });
+  Object.assign($("ladyFur").style, { width: lw * .9 + "px", height: lw * .08 + "px", left: (lx - lw * .45) + "px", top: (lb - lw * .07) + "px" });
   // garland swags across the top of the drapes, above the names
   const gw = tall ? W * 1.04 : Math.min(W * .46, H * .95); gl.style.width = gw + "px"; gl.style.left = (W - gw) / 2 + "px"; gl.style.top = (tall ? H * .07 : -H * .01) + "px";
   const vh = tall ? H * .32 : H * .88, vw = vh * .667;
