@@ -18,6 +18,7 @@ It's a plain static site (no build step), so it runs on Vercel, Netlify or GitHu
 | `butterfly.webp` | The gold butterfly that flutters around the room |
 | `seal.png` | The gold laurel wax seal |
 | `velvet.jpg` | Wine velvet texture on the envelope doors |
+| `og.jpg` | Link-preview image shown when the link is shared (WhatsApp, etc.) |
 | `carols.mp3` | Music that starts when the seal is tapped |
 | `gallery/` | Gallery photos (`g1.jpg`) and their small previews (`g1-t.jpg`) |
 
@@ -50,3 +51,7 @@ The page then greets them as "Dear Ada Obi" and fills their name into the RSVP f
 1. In Vercel, choose **Add New → Project** and import this GitHub repository.
 2. Leave the framework preset as **Other** and the build settings empty.
 3. Deploy. Every push to `main` then redeploys automatically.
+
+## Link preview on WhatsApp
+
+The `<head>` of `index.html` has Open Graph tags so a preview card with `og.jpg` shows when the link is shared. For it to work, the image URL must be absolute, so the tags point at https://christmas-invite-livid.vercel.app — update them if the address changes. WhatsApp caches previews, so if an old one shows, share the link in a fresh chat or re-scrape it with Facebook's Sharing Debugger.
