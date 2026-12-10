@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmas Party Invitation</title>
-<meta name="description" content="You're invited to our Christmas Dinner & Party — Sunday, 20 December 2026 at 4:00 PM, The Godfather Restaurant & Lounge, GRA. Tap to open your invitation.">
+<meta name="description" content="You're invited to our Christmas Dinner Party — Sunday, 20 December 2026 at 4:00 PM, The Godfather Restaurant & Lounge, GRA. Tap to open your invitation.">
 <!-- Link preview for WhatsApp, Instagram, etc. Replace SITE_URL below with your live site address (e.g. https://your-site.vercel.app) in BOTH og:url and og:image. -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Christmas Dinner & Party">
-<meta property="og:title" content="You're invited to our Christmas Dinner & Party">
+<meta property="og:site_name" content="Christmas Dinner Party">
+<meta property="og:title" content="You're invited to our Christmas Dinner Party">
 <meta property="og:description" content="Sunday, 20 December 2026 · 4:00 PM · The Godfather Restaurant & Lounge, GRA. Tap to open your invitation.">
 <meta property="og:url" content="https://christmas-invite-livid.vercel.app/">
-<meta property="og:image" content="https://christmas-invite-livid.vercel.app/og.jpg">
+<meta property="og:image" content="https://christmas-invite-livid.vercel.app/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Christmas Dinner & Party invitation">
+<meta property="og:image:alt" content="Christmas Dinner Party invitation">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="You're invited to our Christmas Dinner & Party">
+<meta name="twitter:title" content="You're invited to our Christmas Dinner Party">
 <meta name="twitter:description" content="Sunday, 20 December 2026 · 4:00 PM · The Godfather Restaurant & Lounge, GRA.">
-<meta name="twitter:image" content="https://christmas-invite-livid.vercel.app/og.jpg">
+<meta name="twitter:image" content="https://christmas-invite-livid.vercel.app/og.jpg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -73,7 +73,7 @@ a{color:var(--gold)}
 .garland{position:absolute;left:0;top:0;height:auto}
 .vase{position:absolute;left:0;top:0;height:auto}
 #lady{position:absolute;left:0;top:0;height:auto;-webkit-mask-image:linear-gradient(#000 93.5%,rgba(0,0,0,.5) 97.5%,transparent);mask-image:linear-gradient(#000 93.5%,rgba(0,0,0,.5) 97.5%,transparent)}
-#ladyCore{background:radial-gradient(closest-side,rgba(70,45,25,.72),rgba(70,45,25,.3) 55%,rgba(70,45,25,0))}
+#ladyCore{background:radial-gradient(closest-side,rgba(60,38,20,.85),rgba(60,38,20,.4) 55%,rgba(60,38,20,0))}
 #fly{position:absolute;left:0;top:0;width:60px;height:auto;will-change:transform}
 .orn{position:absolute;left:73.8%;bottom:56%;width:25%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;transform:translateX(-50%)}
 .orn svg{display:block;width:100%;height:auto;overflow:visible}
@@ -112,30 +112,6 @@ a{color:var(--gold)}
 .btn.cream{background:var(--cream);color:var(--berry);border:1.5px solid rgba(142,16,35,.35)}
 .btn.cream:hover{background:#fff}
 .btn svg{width:18px;height:18px;flex:none}
-#galBtn{display:none}
-.foot.zoomed #galBtn{display:inline-flex;animation:reveal .6s cubic-bezier(.2,.7,.2,1) both}
-/* gallery screen */
-.gal{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--pine);animation:fade .45s both}
-.gal[hidden],.lb[hidden]{display:none}
-.galhead{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding:14px max(5vw,16px);background:var(--berry);box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.galhead h2{font-size:clamp(28px,4vw,40px)}
-.galhead p{margin:2px 0 0;color:#f6d9d0;font-size:15px}
-.grid{columns:3 260px;column-gap:12px;padding:clamp(16px,3vw,32px) max(5vw,16px) 8px;max-width:1240px;margin:0 auto}
-.tile{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--pine2);cursor:zoom-in;break-inside:avoid;position:relative}
-.tile img{display:block;width:100%;height:auto;transition:transform .5s}
-.tile:hover img{transform:scale(1.04)}
-.tile span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:14px;text-align:left}
-.gal .note{padding-bottom:28px}
-/* photo viewer */
-.lb{position:fixed;inset:0;z-index:45;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:56px 8px 16px;background:rgba(10,4,6,.95);touch-action:pan-y}
-.lb figure{margin:0;display:grid;justify-items:center;gap:10px}
-.lb img{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;border-radius:8px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.lb figcaption{color:var(--cream);font-size:15px;text-align:center}
-.lb .nav{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(251,244,228,.5);background:rgba(0,0,0,.3);color:var(--cream);font-size:28px;line-height:1;cursor:pointer}
-.lb .nav:hover{border-color:var(--gold);color:var(--gold)}
-.lb .x{color:var(--cream);top:8px;right:8px}
-.lb .count{position:absolute;top:18px;left:18px;color:var(--muted);font-size:14px}
-@media(max-width:600px){.lb{grid-template-columns:minmax(0,1fr);padding:56px 8px 84px}.lb .nav{position:absolute;bottom:20px}.lb .prev{left:calc(50% - 60px)}.lb .next{right:calc(50% - 60px)}}
 .cardhit{cursor:pointer}
 .music{position:fixed;top:12px;right:12px;z-index:25;display:none;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid rgba(226,181,82,.7);background:rgba(9,24,17,.75);color:var(--cream);cursor:pointer;font-size:15px}
 .music.on{display:none}   /* music toggle removed: the track always plays */
@@ -248,10 +224,10 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
       </button>
     </div>
   </div>
-  <div class="layer" id="Llady"><div class="shade" id="ladyShade"></div><div class="shade" id="ladyCore"></div><img id="lady" src="lady.webp" alt="A smiling woman in a flowing wine satin gown, hands on her waist"><div class="fur" id="ladyFur"></div></div>
+  <div class="layer" id="Llady"><div class="shade" id="ladyShade"></div><div class="shade" id="ladyCore"></div><img id="lady" src="lady.webp" alt="A woman in a black sequinned gown with deep-red bow sleeves and a flowing satin train"><div class="fur" id="ladyFur"></div></div>
   <div class="layer" id="Lfly"><img id="fly" src="butterfly.webp" alt=""></div>
   <div class="layer" id="Lfg"><div class="shade" id="vlShade"></div><div class="shade" id="vrShade"></div><img class="vase" id="vaseL" src="vase-left.webp" alt=""><img class="vase" id="vaseR" src="vase-right.webp" alt=""></div>
-  <div class="foot" id="foot"><button class="btn" id="openCard">View invitation</button><button class="btn cream" id="galBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="currentColor"/><path d="M4 18l5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2"/></svg>Gallery</button></div>
+  <div class="foot" id="foot"><button class="btn" id="openCard">View invitation</button></div>
 </div>
 
 <audio id="carol" src="carols.mp3" loop preload="auto"></audio>
@@ -279,19 +255,6 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
       <a class="btn ghost" id="cal" href="#" target="_blank" rel="noopener">Add to calendar</a>
     </div>
   </article>
-</div>
-
-<section class="gal" id="gal" role="dialog" aria-modal="true" aria-labelledby="galTitle" hidden>
-  <header class="galhead"><div><h2 id="galTitle">Gallery</h2><p id="galSub"></p></div><button class="btn ghost" id="galBack" type="button">Back to the tree</button></header>
-  <div class="grid" id="grid"></div>
-  <p class="note">These are sample photos for now.</p>
-</section>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-  <span class="count" id="lbCount"></span>
-  <button class="x" id="lbX" aria-label="Close photo">×</button>
-  <button class="nav prev" id="lbPrev" aria-label="Previous photo">‹</button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-  <button class="nav next" id="lbNext" aria-label="Next photo">›</button>
 </div>
 
 <main class="info" id="info">
@@ -336,7 +299,6 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
     </section>
     <section class="panel contacts"><h2>Questions?</h2><div id="contacts"></div></section>
     <div style="display:flex;justify-content:center"><button class="btn ghost" id="back">Back to the invitation</button></div>
-    <p class="note">The schedule times are a guide for now.</p>
   </div></div>
   <footer>Made with love for a merry Christmas</footer>
 </main>
@@ -345,7 +307,7 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
 {
 /* ===== Edit everything about the party here ===== */
 const P = {
-  title: "Christmas Dinner & Party",
+  title: "Christmas Dinner Party",
   host: "Christmas at the Orodes",
   hostLine: "Hosted by Okiemute & family",
   monogram: "C",
@@ -366,12 +328,6 @@ const P = {
     ["8:30 PM","Dance floor","DJ till late"]
   ],
   contacts: [["Betty","0805 070 3184"],["Claire","0813 058 1864"]],
-  // Gallery: [full photo, small preview, caption]. Add as many as you like.
-  gallerySub: "Moments from Christmas with family and friends",
-  gallery: [
-    ["gallery/g1.jpg", "gallery/g1-t.jpg", "Laughter by the tree at sunset"],
-    ["gallery/g2.jpg", "gallery/g2-t.jpg", "Santa hats, small chops and good company"]
-  ]
 };
 /* ================================================= */
 
@@ -482,7 +438,7 @@ const ambient = () => spark(Math.random() * innerWidth, -10, (Math.random() - .5
 const tick = t => {
   if (!fxOn) return;
   const dt = Math.min(.05, (t - (fxLast || t)) / 1000); fxLast = t;
-  const quiet = modal.classList.contains("on") || info.classList.contains("on") || document.hidden || !$("gal").hidden;
+  const quiet = modal.classList.contains("on") || info.classList.contains("on") || document.hidden;
   if (!quiet && parts.length < 90 && Math.random() < .45) ambient();
   cx2.setTransform(dpr, 0, 0, dpr, 0, 0); cx2.clearRect(0, 0, innerWidth, innerHeight);
   if (!quiet) parts = parts.filter(p => {
@@ -511,40 +467,8 @@ const closeCard = () => { modal.classList.remove("on"); (focused ? $("orn") : $(
 $("openCard").addEventListener("click", () => focused ? zoomOut() : zoomToCard());
 $("orn").addEventListener("click", e => { e.stopPropagation(); focused || calm ? openCard() : zoomToCard(); });
 // the camera only frames the card; opening it is the guest's own tap
-const setViewBtn = () => { $("openCard").textContent = focused ? "Back to home" : "View invitation"; $("foot").classList.toggle("zoomed", focused); };
+const setViewBtn = () => { $("openCard").textContent = focused ? "Back to home" : "View invitation"; };
 
-// ---- gallery screen and photo viewer ----
-const gal = $("gal"), lb = $("lb"); let gi = 0, built = false;
-$("galSub").textContent = P.gallerySub;
-const buildGal = () => {
-  if (built) return; built = true;
-  $("grid").style.columnCount = Math.min(3, P.gallery.length);
-  $("grid").innerHTML = P.gallery.map((g, i) => `<button class="tile" type="button" data-i="${i}" aria-label="Open photo ${i + 1}: ${esc(g[2])}"><img src="${esc(g[1])}" alt="${esc(g[2])}" loading="lazy"><span>${esc(g[2])}</span></button>`).join("");
-};
-const openGal = () => { buildGal(); gal.hidden = false; gal.scrollTop = 0; $("galBack").focus(); };
-const closeGal = () => { gal.hidden = true; $("galBtn").focus(); };
-const showPhoto = i => {
-  const n = P.gallery.length; gi = (i + n) % n; const g = P.gallery[gi];
-  $("lbImg").src = g[0]; $("lbImg").alt = g[2]; $("lbCap").textContent = g[2]; $("lbCount").textContent = (gi + 1) + " of " + n;
-  const nx = new Image(); nx.src = P.gallery[(gi + 1) % n][0];
-  $("lbPrev").hidden = $("lbNext").hidden = n < 2;
-};
-const openPhoto = i => { showPhoto(i); lb.hidden = false; $("lbX").focus(); };
-const closePhoto = () => { lb.hidden = true; const t = $("grid").querySelector(`[data-i="${gi}"]`); t && t.focus(); };
-$("galBtn").addEventListener("click", e => { e.stopPropagation(); openGal(); });
-$("galBack").addEventListener("click", closeGal);
-$("grid").addEventListener("click", e => { const t = e.target.closest(".tile"); if (t) openPhoto(+t.dataset.i); });
-$("lbX").addEventListener("click", closePhoto);
-$("lbPrev").addEventListener("click", () => showPhoto(gi - 1));
-$("lbNext").addEventListener("click", () => showPhoto(gi + 1));
-lb.addEventListener("click", e => { if (e.target === lb) closePhoto(); });
-let sx = null;
-lb.addEventListener("pointerdown", e => { sx = e.clientX; });
-lb.addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 45) showPhoto(gi + (dx < 0 ? 1 : -1)); });
-document.addEventListener("keydown", e => {
-  if (!lb.hidden) { if (e.key === "Escape") closePhoto(); else if (e.key === "ArrowRight") showPhoto(gi + 1); else if (e.key === "ArrowLeft") showPhoto(gi - 1); }
-  else if (!gal.hidden && e.key === "Escape") closeGal();
-});
 $("stage").addEventListener("click", e => { if (focused && !busy && !e.target.closest("#orn, .foot")) zoomOut(); });
 // ===== layered scene and camera =====
 // Each layer sits at a distance z (room = 1, nearer < 1). The camera moves in depth (cz) and sideways (px, py);
@@ -568,11 +492,11 @@ const layout = () => {
   Object.assign(bsh.style, { width: bw * .85 + "px", height: bw * .13 + "px", left: (bx - bw * .425) + "px", top: (bb - bw * .085) + "px" });
   Object.assign(bf.style, { width: bw * .72 + "px", height: bw * .08 + "px", left: (bx - bw * .36) + "px", top: (bb - bw * .085) + "px" });
   // the lady stands in the centre, forward on the fur between the table and the front vases, below the names
-  const lb = Math.min(H * (tall ? .93 : 1.0), floorY + H * (tall ? .085 : .14)), lh = lb - H * (tall ? .43 : .44), lw = lh * .556, lx = W * (tall ? .6 : .5), ld = $("lady"), lsh = $("ladyShade");
-  Object.assign(ld.style, { height: lh + "px", left: (lx - lw / 2) + "px", top: (lb - lh) + "px" });
+  const lb = Math.min(H * (tall ? .93 : 1.0), floorY + H * (tall ? .085 : .14)), lh = lb - H * (tall ? .43 : .44), lw = lh * .725, lx = W * (tall ? .6 : .5), ld = $("lady"), lsh = $("ladyShade");
+  Object.assign(ld.style, { height: lh + "px", left: (lx - lw / 2) + "px", top: (lb - lh * .9) + "px" });
   // a wide soft shadow where the gown spreads on the rug, a darker core under the hem, and fur fibres over its edge
   Object.assign(lsh.style, { width: lw * 1.3 + "px", height: lw * .28 + "px", left: (lx - lw * .65) + "px", top: (lb - lw * .2) + "px" });
-  Object.assign($("ladyCore").style, { width: lw * .92 + "px", height: lw * .13 + "px", left: (lx - lw * .46) + "px", top: (lb - lw * .11) + "px" });
+  Object.assign($("ladyCore").style, { width: lw * .4 + "px", height: lw * .1 + "px", left: (lx - lw * .2) + "px", top: (lb - lw * .07) + "px" });
   Object.assign($("ladyFur").style, { width: lw * .9 + "px", height: lw * .08 + "px", left: (lx - lw * .45) + "px", top: (lb - lw * .07) + "px" });
   // garland swags across the top of the drapes, above the names
   const gw = tall ? W * 1.04 : Math.min(W * .46, H * .95); gl.style.width = gw + "px"; gl.style.left = (W - gw) / 2 + "px"; gl.style.top = (tall ? H * .07 : -H * .01) + "px";
