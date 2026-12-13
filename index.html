@@ -478,29 +478,31 @@ $("stage").addEventListener("click", e => { if (focused && !busy && !e.target.cl
 // a layer's scale is z / (z - cz), and nearer layers slide further, which gives the parallax depth of the sample.
 const orn = $("orn"), scene = $("scene"), fly = $("fly");
 const L = { bg: [$("Lbg"), 1], duo: [$("Lduo"), .92], lady: [$("Llady"), .7], mid: [$("Lmid"), .86], fly: [$("Lfly"), .7], fg: [$("Lfg"), .6] };
-let W = innerWidth, H = innerHeight, tall = false;
+let W = innerWidth, H = innerHeight, tall = false, roomHW = .62;
 const layout = () => {
   W = innerWidth; H = innerHeight; tall = W / H <= 1;
   const ts = $("tableset"), bowl = $("bowl"), gl = $("garland"), vl = $("vaseL"), vr = $("vaseR");
   // where the floor starts on screen (room is drawn 124% size, centred, cropped to cover)
-  const iw = tall ? 941 : 1672, ih = tall ? 1672 : 941, rs = Math.max(W * 1.24 / iw, H * 1.24 / ih);
+  const iw = tall ? 941 : 1672, ih = tall ? 1672 : 941, rs = Math.max(W * (tall ? 1.6 : 1.24) / iw, H * 1.24 / ih);
+  // draw the room at its full width (not cropped to 124%) so the camera can travel to things placed off-frame
+  const sc = $("scene"), ew = iw * rs; sc.style.width = ew + "px"; sc.style.left = (W - ew) / 2 + "px"; roomHW = ew / (2 * W);
   const floorY = -H * .12 + (H * 1.24 - ih * rs) / 2 + (tall ? .77 : .81) * ih * rs;
-  // side table with the card stands on the fur, beside the right vase; the centre stays clear for the photo
+  // side table with the card stands on the fur (on phone it waits off-frame to the left; View invitation flies the camera there)
   const tw = tall ? Math.min(W * .36, H * .17) : H * .3, th = tw / .807, tb = floorY + H * (tall ? .05 : .07);
-  ts.style.width = tw + "px"; ts.style.left = (W * (tall ? .17 : .27) - tw / 2) + "px"; ts.style.top = (tb - th) + "px";
+  ts.style.width = tw + "px"; ts.style.left = (W * (tall ? -.22 : .27) - tw / 2) + "px"; ts.style.top = (tb - th) + "px";
   // the bowl sits back near the curtains on the right, its base sinking softly into the fur (wide screens only)
-  const bw = H * .17, bx = W * .73, bb = floorY + H * .035, bsh = $("bowlShade"), bf = $("bowlFur");
-  bowl.style.display = bsh.style.display = bf.style.display = tall ? "none" : "";
+  const bw = H * .17, bx = W * (tall ? .78 : .73), bb = floorY + H * .035, bsh = $("bowlShade"), bf = $("bowlFur");
+  bowl.style.display = bsh.style.display = bf.style.display = "";
   bowl.style.width = bw + "px"; bowl.style.left = (bx - bw / 2) + "px"; bowl.style.top = (bb - bw * .885) + "px";   // the bowl's foot is 88.5% down its image
   Object.assign(bsh.style, { width: bw * .85 + "px", height: bw * .13 + "px", left: (bx - bw * .425) + "px", top: (bb - bw * .085) + "px" });
   Object.assign(bf.style, { width: bw * .72 + "px", height: bw * .08 + "px", left: (bx - bw * .36) + "px", top: (bb - bw * .085) + "px" });
-  // the two ladies sit on their couch back on the right, behind the small flower bowl (wide screens only)
-  const du = $("duo"), dcore = $("duoCore"), dH = H * .34, dW = dH * 1.074, dx = W * .7, dB = floorY + H * .01;
-  du.style.display = dcore.style.display = tall ? "none" : "";
+  // the two ladies sit on their couch back on the right, behind the small flower bowl
+  const du = $("duo"), dcore = $("duoCore"), dH = H * .34, dW = dH * 1.074, dx = W * (tall ? .76 : .7), dB = floorY + H * .01;
+  du.style.display = dcore.style.display = "";
   Object.assign(du.style, { height: dH + "px", left: (dx - dW / 2) + "px", top: (dB - dH) + "px" });
   Object.assign(dcore.style, { width: dW * .5 + "px", height: dW * .045 + "px", left: (dx - dW * .25) + "px", top: (dB - dW * .022) + "px" });
   // the lady stands in the centre, forward on the fur between the table and the front vases, below the names
-  const lb = Math.min(H * (tall ? .93 : 1.0), floorY + H * (tall ? .085 : .14)), lh = lb - H * (tall ? .43 : .44), lw = lh * .725, lx = W * (tall ? .6 : .5), ld = $("lady"), lsh = $("ladyShade");
+  const lb = Math.min(H * (tall ? .93 : 1.0), floorY + H * (tall ? .085 : .14)), lh = lb - H * (tall ? .43 : .44), lw = lh * .725, lx = W * (tall ? .38 : .5), ld = $("lady"), lsh = $("ladyShade");
   Object.assign(ld.style, { height: lh + "px", left: (lx - lw / 2) + "px", top: (lb - lh * .9) + "px" });
   // a wide soft shadow where the gown spreads on the rug, a darker core under the hem, and fur fibres over its edge
   Object.assign(lsh.style, { width: lw * 1.3 + "px", height: lw * .28 + "px", left: (lx - lw * .65) + "px", top: (lb - lw * .2) + "px" });
@@ -538,8 +540,8 @@ const setLayer = ([el, z], cz, px, py, extra) => {
 };
 const render = () => {
   let [cz, px, py] = cam;
-  // keep the room covering the screen: it has 12% spare on each side
-  const sb = 1 / (1 - cz), mx = Math.max(0, .62 - .5 / sb), my = mx;
+  // keep the room covering the screen: clamp to its real edges
+  const sb = 1 / (1 - cz), mx = Math.max(0, roomHW - .5 / sb), my = Math.max(0, .62 - .5 / sb);
   px = Math.max(-mx, Math.min(mx, px)); py = Math.max(-my, Math.min(my, py));
   setLayer(L.bg, cz, px, py);
   setLayer(L.duo, cz, px, py);
