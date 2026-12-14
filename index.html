@@ -73,6 +73,13 @@ a{color:var(--gold)}
 .garland{position:absolute;left:0;top:0;height:auto}
 .vase{position:absolute;left:0;top:0;height:auto}
 #lady{position:absolute;left:0;top:0;height:auto;-webkit-mask-image:linear-gradient(#000 93.5%,rgba(0,0,0,.5) 97.5%,transparent);mask-image:linear-gradient(#000 93.5%,rgba(0,0,0,.5) 97.5%,transparent)}
+/* a short note asking phone users holding the phone upright to turn it sideways */
+#rotateTip{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 40px);padding:11px 16px 11px 13px;border-radius:999px;background:rgba(40,22,18,.82);color:#fbf3ea;font:500 13.5px/1.3 "DM Sans",system-ui,sans-serif;box-shadow:0 8px 28px rgba(40,20,10,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transform:translate(-50%,10px);transition:opacity .45s ease,transform .45s ease;pointer-events:none;border:0}
+#rotateTip.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#rotateTip svg{flex:none;width:26px;height:26px;color:#e6c27a}
+#rotateTip.on svg{animation:tipTurn 2.4s ease-in-out .3s infinite}
+@keyframes tipTurn{0%,20%{transform:rotate(0)}45%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){#rotateTip.on svg{animation:none}}
 #ladyCore{background:radial-gradient(closest-side,rgba(60,38,20,.85),rgba(60,38,20,.4) 55%,rgba(60,38,20,0))}
 #duo{position:absolute;left:0;top:0;height:auto;-webkit-mask-image:linear-gradient(#000 93%,rgba(0,0,0,.5) 97%,transparent);mask-image:linear-gradient(#000 93%,rgba(0,0,0,.5) 97%,transparent)}
 #duoCore{background:radial-gradient(closest-side,rgba(55,38,22,.5),rgba(55,38,22,0))}
@@ -103,6 +110,8 @@ a{color:var(--gold)}
 .top p{margin:0 0 10px;color:#9a7420;font-size:17px;font-weight:500}
 .top h1{font-size:clamp(40px,5vw,66px);color:#8e1023}
 @media(max-aspect-ratio:1/1){.top{top:35%;padding:0 10vw}}
+/* landscape phones: a smaller title on one line, clear of the garland and the lady's head */
+@media(orientation:landscape) and (max-height:520px){.top{top:38%;padding:0 18vw}.top p{font-size:14px;margin-bottom:4px}.top h1{font-size:clamp(28px,8.5vh,44px)}}
 .foot{position:absolute;left:0;right:0;bottom:0;padding:48px 16px max(22px,env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
 .foot>*{pointer-events:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;border:0;cursor:pointer;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
@@ -198,9 +207,9 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
   <div class="layer" id="Lbg">
     <picture><source media="(max-aspect-ratio: 1/1)" srcset="room-tall.jpg"><img id="scene" class="room" src="room-wide.jpg" alt="A bright white room with draped chiffon curtains, glowing light and a soft fur floor" fetchpriority="high"></picture>
     <img class="garland" id="garland" src="garland.webp" alt="">
-    <div class="top"><p id="greet">You're invited</p><h1 id="title">Christmas at the Orodes</h1></div>
+    <div class="top"><p id="greet">You're invited</p><h1 id="title">Claire’s Champagne &amp; Christmas</h1></div>
   </div>
-  <div class="layer" id="Lduo"><div class="shade" id="duoCore"></div><img id="duo" src="duo.webp" alt="Two women in black evening gowns seated on a couch"></div>
+  <div class="layer" id="Lduo"><div class="shade" id="duoCore"></div><img id="duo" src="duo.webp" alt="A woman in a black gown with a deep-red satin bow"></div>
   <div class="layer" id="Lmid">
     <div class="shade" id="bowlShade"></div>
     <img class="bowl" id="bowl" src="bowl.webp" alt="Christmas roses, pine and berries in a gold bowl">
@@ -306,13 +315,14 @@ footer{text-align:center;padding:20px 16px 40px;color:var(--muted);font-size:14p
   <footer>Made with love for a merry Christmas</footer>
 </main>
 
+<button id="rotateTip" type="button" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></svg><span>For the best experience, turn your phone sideways</span></button>
 <script>
 {
 /* ===== Edit everything about the party here ===== */
 const P = {
   title: "Christmas Dinner Party",
-  host: "Christmas at the Orodes",
-  hostLine: "Hosted by Okiemute & family",
+  host: "Claire’s Champagne & Christmas",
+  hostLine: "Hosted by Claire",
   monogram: "C",
   dateLong: "Sunday, 20 December 2026",
   time: "4:00 PM",
@@ -464,7 +474,16 @@ $("seal").addEventListener("click", () => {
   env.classList.add("open");
   stage.classList.add("live");
   setTimeout(() => { env.classList.add("gone"); $("openCard").focus(); }, 3250);   // fully open: the doors leave the scene
+  setTimeout(showRotateTip, 2400);
 });
+// phone held upright: suggest turning it sideways once the doors are open
+const tip = $("rotateTip");
+let tipTimer = 0;
+const portraitPhone = () => matchMedia("(pointer: coarse) and (orientation: portrait)").matches && Math.min(screen.width, screen.height) < 600;
+const hideRotateTip = () => { clearTimeout(tipTimer); tip.classList.remove("on"); };
+function showRotateTip() { if (!portraitPhone()) return; tip.classList.add("on"); tipTimer = setTimeout(hideRotateTip, 6000); }
+tip.addEventListener("click", hideRotateTip);
+addEventListener("resize", () => { if (!portraitPhone()) hideRotateTip(); });
 const openCard = () => { modal.classList.add("on"); $("closeCard").focus(); };
 const closeCard = () => { modal.classList.remove("on"); (focused ? $("orn") : $("openCard")).focus(); };
 $("openCard").addEventListener("click", () => focused ? zoomOut() : zoomToCard());
@@ -477,7 +496,7 @@ $("stage").addEventListener("click", e => { if (focused && !busy && !e.target.cl
 // Each layer sits at a distance z (room = 1, nearer < 1). The camera moves in depth (cz) and sideways (px, py);
 // a layer's scale is z / (z - cz), and nearer layers slide further, which gives the parallax depth of the sample.
 const orn = $("orn"), scene = $("scene"), fly = $("fly");
-const L = { bg: [$("Lbg"), 1], duo: [$("Lduo"), .92], lady: [$("Llady"), .7], mid: [$("Lmid"), .86], fly: [$("Lfly"), .7], fg: [$("Lfg"), .6] };
+const L = { bg: [$("Lbg"), 1], duo: [$("Lduo"), .95], lady: [$("Llady"), .7], mid: [$("Lmid"), .86], fly: [$("Lfly"), .7], fg: [$("Lfg"), .6] };
 let W = innerWidth, H = innerHeight, tall = false, roomHW = .62;
 const layout = () => {
   W = innerWidth; H = innerHeight; tall = W / H <= 1;
@@ -486,7 +505,8 @@ const layout = () => {
   const iw = tall ? 941 : 1672, ih = tall ? 1672 : 941, rs = Math.max(W * (tall ? 1.6 : 1.24) / iw, H * 1.24 / ih);
   // draw the room at its full width (not cropped to 124%) so the camera can travel to things placed off-frame
   const sc = $("scene"), ew = iw * rs; sc.style.width = ew + "px"; sc.style.left = (W - ew) / 2 + "px"; roomHW = ew / (2 * W);
-  const floorY = -H * .12 + (H * 1.24 - ih * rs) / 2 + (tall ? .77 : .81) * ih * rs;
+  sc.style.objectPosition = tall ? "50% 50%" : "50% 100%";
+  const floorY = -H * .12 + (H * 1.24 - ih * rs) * (tall ? .5 : 1) + (tall ? .77 : .81) * ih * rs;
   // side table with the card stands on the fur (on phone it waits off-frame to the left; View invitation flies the camera there)
   const tw = tall ? Math.min(W * .36, H * .17) : H * .3, th = tw / .807, tb = floorY + H * (tall ? .05 : .07);
   ts.style.width = tw + "px"; ts.style.left = (W * (tall ? -.22 : .27) - tw / 2) + "px"; ts.style.top = (tb - th) + "px";
@@ -496,8 +516,8 @@ const layout = () => {
   bowl.style.width = bw + "px"; bowl.style.left = (bx - bw / 2) + "px"; bowl.style.top = (bb - bw * .885) + "px";   // the bowl's foot is 88.5% down its image
   Object.assign(bsh.style, { width: bw * .85 + "px", height: bw * .13 + "px", left: (bx - bw * .425) + "px", top: (bb - bw * .085) + "px" });
   Object.assign(bf.style, { width: bw * .72 + "px", height: bw * .08 + "px", left: (bx - bw * .36) + "px", top: (bb - bw * .085) + "px" });
-  // the two ladies sit on their couch back on the right, behind the small flower bowl
-  const du = $("duo"), dcore = $("duoCore"), dH = H * .34, dW = dH * 1.074, dx = W * (tall ? .76 : .7), dB = floorY + H * .01;
+  // a guest stands back on the right, behind the small flower bowl
+  const du = $("duo"), dcore = $("duoCore"), dH = H * (tall ? .235 : H < 520 ? .28 : .32), dW = dH * .539, dx = W * (tall ? .77 : .72), dB = floorY - H * .015;
   du.style.display = dcore.style.display = "";
   Object.assign(du.style, { height: dH + "px", left: (dx - dW / 2) + "px", top: (dB - dH) + "px" });
   Object.assign(dcore.style, { width: dW * .5 + "px", height: dW * .045 + "px", left: (dx - dW * .25) + "px", top: (dB - dW * .022) + "px" });
@@ -509,7 +529,7 @@ const layout = () => {
   Object.assign($("ladyCore").style, { width: lw * .4 + "px", height: lw * .1 + "px", left: (lx - lw * .2) + "px", top: (lb - lw * .07) + "px" });
   Object.assign($("ladyFur").style, { width: lw * .9 + "px", height: lw * .08 + "px", left: (lx - lw * .45) + "px", top: (lb - lw * .07) + "px" });
   // garland swags across the top of the drapes, above the names
-  const gw = tall ? W * 1.04 : Math.min(W * .46, H * .95); gl.style.width = gw + "px"; gl.style.left = (W - gw) / 2 + "px"; gl.style.top = (tall ? H * .07 : -H * .01) + "px";
+  const gw = tall ? W * 1.04 : Math.min(W * .46, H * (W / H > 1.9 ? .72 : .95)); gl.style.width = gw + "px"; gl.style.left = (W - gw) / 2 + "px"; gl.style.top = (tall ? H * .07 : -H * .01) + "px";
   const vh = tall ? H * .32 : H * .88, vw = vh * .667;
   for (const [el, sh, side] of [[vl, $("vlShade"), -1], [vr, $("vrShade"), 1]]) {
     const x = side < 0 ? -vw * (tall ? .55 : .4) : W - vw * (tall ? .45 : .6), y = H - vh * .8;
@@ -521,13 +541,31 @@ const layout = () => {
 };
 layout(); addEventListener("resize", layout);
 
-// The camera path: wide, pull back (vases come into view), push in toward the card, drift, pull back, rise to the light; loops forever.
-// Each point is [depth, sideways as a share of width, up/down as a share of height].
-const PATH = [[0, 0, 0], [-.16, -.01, .03], [.26, -.06, .1], [.12, .05, .04], [-.14, .02, 0], [.16, -.03, -.06]];
-const SEG = 4.8;   // seconds between points
+// The camera tour: the title, down to the lady in the centre, the flowers in front, the guest behind the small bowl,
+// then the table with the card; then back up to the title and round again, in one continuous glide. Each stop is worked out from where the
+// item actually sits, so the tour fits every screen. A pose is [depth, sideways as a share of width, up/down as a share of height].
+const poseOn = (x, y, z, S) => [z * (1 - 1 / S), (x - W / 2) * z / W, (y - H / 2) * z / H];
+const spot = (el, fx, fy) => [el.offsetLeft + el.offsetWidth * fx, el.offsetTop + el.offsetHeight * fy];
+const clampS = (v, a, b) => Math.max(a, Math.min(b, v));
+let TOUR = null;
+const buildTour = () => {
+  const top = document.querySelector("#Lbg .top"), lady = $("lady"), vase = $("vaseR"), guest = $("duo"), table = $("tableset");
+  const t = [top.offsetLeft + top.offsetWidth / 2, top.offsetTop];   // the title block is centred on its top (translateY -50%)
+  TOUR = [
+    { pose: poseOn(t[0], t[1] + H * .04, L.bg[1], 1.12) },                                            // the title
+    { pose: poseOn(...spot(lady, .5, .46), L.lady[1], clampS(H * .95 / lady.offsetHeight, 1.05, 1.9)) },    // the lady
+    { pose: poseOn(...spot(vase, .5, .2), L.fg[1], 1.5) },                                             // the flowers in front
+    { pose: poseOn(...spot(guest, .5, .32), L.duo[1], clampS(H * .62 / guest.offsetHeight, 2.15, 2.6)) }, // the guest behind the bowl
+    { pose: poseOn(...spot(table, .5, .45), L.mid[1], clampS(H * .55 / table.offsetHeight, 1.25, 1.9)) } // the table and the card
+  ];
+};
+addEventListener("resize", () => { if (TOUR) buildTour(); });
+// glide through the stops on one smooth curve that never stops (Catmull-Rom spline, looping)
+const SEG = 5.2;   // seconds from one stop to the next
 const cr = (a, b, c, d, t) => .5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t * t * t);
 const pathAt = T => {
-  const n = PATH.length, u = ((T / SEG) % n + n) % n, i = Math.floor(u), f = u - i, P = k => PATH[(i + k + n) % n];
+  if (!TOUR) buildTour();
+  const n = TOUR.length, u = ((T / SEG) % n + n) % n, i = Math.floor(u), f = u - i, P = k => TOUR[(i + k + n) % n].pose;
   return [0, 1, 2].map(j => cr(P(-1)[j], P(0)[j], P(1)[j], P(2)[j], f));
 };
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -564,8 +602,8 @@ const frame = now => {
   requestAnimationFrame(frame);
 };
 const tweenTo = (b, d, then, done) => { tw = { a: cam.slice(), b, d, t: 0, then, done }; mode = "tween"; };
-// start: the camera arrives on the room after the seal breaks, then begins its path
-const startCamera = () => { if (calm) { cam = [0, 0, 0]; render(); return; } tweenTo(pathAt(0), 2.4, "path"); };
+// start: the camera arrives on the title after the seal breaks, then begins its tour
+const startCamera = () => { if (calm) { cam = [0, 0, 0]; render(); return; } buildTour(); pathT = 0; tweenTo(pathAt(0), 2.4, "path"); };
 render(); requestAnimationFrame(frame);
 
 // card pose: centre the card and make it fill about 60% of the screen height
